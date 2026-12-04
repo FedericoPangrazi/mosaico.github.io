@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dieci mani</title>
+<style>
+:root{--bg:#17352f;--ink:#efe6cf;--card:#f4ecd8;--dim:#9fb5a8;--acc:#e0b64a}
+*{box-sizing:border-box}
+body{margin:0;padding:12px;background:var(--bg);color:var(--ink);font-family:Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif;display:flex;justify-content:center}
+main{width:min(100%,440px)}
+h1{font-size:1.35rem;margin:0}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+.tot{font-size:2.1rem;line-height:1;text-align:right}
+.tot small{display:block;font-size:.78rem;color:var(--dim)}
+#st{margin:8px 0 0;color:var(--dim);font-size:.95rem;min-height:1.3em}
+#g{display:grid;grid-template-columns:repeat(4,1fr) 64px;gap:5px;margin:12px 0}
+#h{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:6px 0 10px}
+.c{aspect-ratio:3/4;border-radius:7px;border:1.5px dashed #4d7468;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:inherit;color:inherit;padding:0;cursor:pointer}
+.c.k{border-color:var(--acc)}
+.card{background:var(--card);border:1.5px solid #cdbf9c;color:#2a2418}
+.card svg{width:100%;height:100%;display:block}
+#h .card{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.ghost{position:fixed;z-index:9;margin:0;pointer-events:none;transform:scale(1.08) rotate(-3deg);box-shadow:0 10px 22px #0007}
+.hov{outline:3px solid var(--acc);background:#ffffff14}
+.wrap{display:flex;gap:10px;margin:12px 0}
+.wrap #g{flex:1;margin:0}
+#bar{width:16px;border-radius:9px;border:1.5px solid var(--acc);background:#0003;position:relative;overflow:hidden}
+#fill{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(0deg,#a9740c,#f2d36e)}
+.dis{opacity:.55;cursor:default}
+.gone{visibility:hidden}
+.l{font-size:.72rem;font-weight:700;line-height:1.2;text-align:center;color:var(--dim);align-self:center}
+.l.p{color:var(--acc)}
+.dd{display:flex;gap:6px;align-items:center;font-size:.9rem;color:var(--dim);flex-wrap:wrap}
+.mini{background:var(--card);border-radius:4px;padding:1px 5px;display:inline-flex;align-items:center;gap:3px;font-weight:bold}
+.mini svg{width:13px}
+.row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btn{font:inherit;padding:9px 14px;border-radius:8px;border:1.5px solid var(--acc);background:transparent;color:var(--ink);cursor:pointer}
+.btn.main{background:var(--acc);color:#1d1a10;font-weight:bold}
+.btn:disabled{opacity:.35;cursor:default}
+.btn:focus-visible,.c:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.c,.l{transition:transform .2s,box-shadow .2s}
+.hl{position:relative;z-index:2;outline:3px solid #ffe08a;box-shadow:0 0 18px 4px #f2d36e;transform:translateY(-3px) scale(1.06)}
+.l.hl{outline:none;box-shadow:none;color:#fff;text-shadow:0 0 10px #f2d36e;transform:scale(1.2)}
+.dd.hl{outline:2px solid #ffe08a;border-radius:8px;box-shadow:0 0 16px 3px #f2d36e;color:#fff;transform:none}
+#g .mv{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.rrow{display:flex;justify-content:flex-end;margin-bottom:6px}
+.rb{padding:5px 12px;font-size:.9rem;display:inline-flex;align-items:center}
+.q{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--acc);margin-right:7px;font-weight:700;font-size:.8rem}
+#ov{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:14px;z-index:20}
+#ov.on{display:flex}
+#pn{position:relative;display:flex;flex-direction:column;width:min(94vw,34em);height:min(90vh,46em);font-size:clamp(14px,min(2.2vh,3.6vw),20px);background:#1f443c;border:1.5px solid var(--acc);border-radius:14px;padding:20px 18px 16px}
+#xx{position:absolute;top:8px;right:10px;background:none;border:0;color:var(--dim);font-size:1.1rem;cursor:pointer;padding:6px}
+#sl{flex:1;min-height:0;overflow:auto}
+#sl h2{margin:0 0 .5em;font-size:1.25em;color:var(--acc)}
+#sl p{line-height:1.5;margin:8px 0}
+#sl .ex{color:var(--dim);font-size:.92em}
+.tb{width:100%;border-collapse:collapse;margin-top:6px}
+.tb td{padding:.4em .25em;border-bottom:1px solid #2d5248;vertical-align:top}
+.tb td:last-child{text-align:right;color:var(--acc);font-weight:700;white-space:nowrap}
+.tb small{display:block;color:var(--dim);font-size:.78em}
+.ex4{display:flex;gap:.3em;justify-content:center;align-items:center}
+.ex5{display:flex;gap:.8em;justify-content:center;align-items:center;margin:.6em 0}
+.mc.l{width:3.4em}
+.mg.c{grid-template-columns:repeat(4,2.1em);gap:.3em}
+.mg.c i{aspect-ratio:3/4}
+.mg i.cd{border:1.5px solid var(--acc);background:var(--card);overflow:hidden;box-shadow:0 0 8px #f2d36e88}
+.mg i.cd svg{width:100%;height:100%;display:block}
+.pr{display:flex;align-items:center;justify-content:center;gap:.6em;margin:.6em 0}
+.pr b{color:var(--acc);min-width:2.6em}
+.pips{display:flex;gap:.2em}
+.pips i{width:1.3em;height:1.3em;border-radius:50%;border:1.5px solid var(--acc)}
+.pips i.f{background:var(--acc)}
+.mc{width:2.4em;aspect-ratio:3/4;border-radius:6px;border:1.5px solid #cdbf9c;background:var(--card);overflow:hidden}
+.mc svg{width:100%;height:100%;display:block}
+.mg{display:grid;grid-template-columns:repeat(4,1.7em);gap:.25em;margin:.7em auto;width:max-content}
+.mg.v{grid-template-columns:repeat(5,1.15em);margin:0}
+.mg.v i{border:1.5px solid #cdbf9c;background:var(--card)}
+.mg b{color:var(--acc);font-size:.95em;line-height:1.15em;text-align:center}
+.mg i{width:100%;aspect-ratio:1;border:1.5px dashed #4d7468;border-radius:4px}
+.mg i.k{border:1.5px solid var(--acc);background:#e0b64a44}
+#dots{display:flex;justify-content:center;gap:7px;margin:10px 0 4px}
+#dots span{width:8px;height:8px;border-radius:50%;background:#4d7468}
+#dots span.on{background:var(--acc)}
+@keyframes fi{from{opacity:0}}
+#end{animation:fi .4s 1.6s both;margin-top:12px;padding:12px;border-radius:10px;background:#1f443c;display:none}
+</style>
+</head>
+<body>
+<main>
+<div class="rrow"><button class="btn rb" id="rb" aria-haspopup="dialog"><span class="q">?</span>Regole</button></div>
+<div class="top"><h1>Dieci mani</h1><div class="tot"><span id="tot">0</span><small id="mul"></small></div></div>
+<p id="st"></p>
+<div class="wrap"><div id="bar" title="Punteggio"><i id="fill"></i></div><div id="g"></div></div>
+<div id="h"></div>
+<div class="dd" id="dd"></div>
+<div class="row">
+ <button class="btn main" id="ok">Scarta e continua</button>
+</div>
+<div id="end"></div>
+<div class="row">
+ <button class="btn" id="nw">Nuova partita</button>
+ <button class="btn" id="dy">Partita del giorno</button>
+</div>
+</main>
+<div id="ov"><div id="pn" role="dialog" aria-modal="true" aria-label="Regole">
+ <button id="xx" aria-label="Chiudi">✕</button>
+ <div id="sl"></div><div id="dots"></div>
+ <div class="row" style="justify-content:space-between"><button class="btn" id="bk">Indietro</button><button class="btn main" id="nx">Avanti</button></div>
+</div></div>
+<script>
+// ---- Parametri delle regole (modificabili) ----
+const PTS={"Scala reale":11,"Poker":9,"Colore":7,"Scala":5,"Tris":4,"Doppia coppia":2,"Coppia":1};
+const PAIR_FOR_MULT_ONLY_REAL_PAIRS=false; // false: ogni mano che paga (anche scala e colore) alza il moltiplicatore
+const R=["6","7","F","C","R","A"],SN=["Denari","Coppe","Spade","Bastoni"],COL=["#b9871a","#b03a34","#2f5a96","#3f7a3e"];
+const IC=['<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="#f4ecd8" stroke-width="2"/>',
+'<path d="M4 3h16c0 7-3.5 11-8 11S4 10 4 3zM11 14h2v6h-2zM7 20h10v2H7z"/>',
+'<path d="M12 1l2.6 4.5V15H9.4V5.5zM5 15h14v2.2H5zM10.8 17h2.4v5h-2.4z"/>',
+'<path d="M9.2 2h5.6l1.2 5-1.8 15h-4.4L8 7z"/>'];
+const $=id=>document.getElementById(id);
+const ic=s=>`<svg viewBox="0 0 24 24" fill="${COL[s]}">${IC[s]}</svg>`;
+const fmt=n=>Number.isInteger(n)?String(n):n.toFixed(1).replace(".",",");
+const CORN=[0,3,12,15];
+let S,best=0;
+try{best=+localStorage.getItem("dm-best")||0}catch(e){}
+
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function start(daily){
+ const rnd=daily?rng(+new Date().toISOString().slice(0,10).replace(/-/g,"")):Math.random;
+ const d=[];for(let s=0;s<4;s++)for(let r=0;r<6;r++)d.push({s,r});
+ for(let i=d.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[d[i],d[j]]=[d[j],d[i]]}
+ rv++;$("fill").style.height="0";$("dd").classList.remove("hl");
+ S={d,daily,round:0,grid:Array(16).fill(null),disc:[],over:false};updDy();
+ deal();draw();
+}
+function deal(){S.hand=S.d.slice(S.round*5,S.round*5+5).map(c=>({...c,used:false}));S.sel=null;S.log=[];sShuffle()}
+
+function ev(cs){
+ if(cs.length<4||cs.some(c=>!c))return null;
+ const cnt={};cs.forEach(c=>cnt[c.r]=(cnt[c.r]||0)+1);
+ const m=Object.values(cnt).sort((a,b)=>b-a);
+ const fl=cs.every(c=>c.s===cs[0].s),rs=cs.map(c=>c.r).sort((a,b)=>a-b);
+ const st=m[0]===1&&rs[3]-rs[0]===3;
+ let n="Niente";
+ if(st&&fl)n="Scala reale";else if(m[0]===4)n="Poker";else if(fl)n="Colore";else if(st)n="Scala";
+ else if(m[0]===3)n="Tris";else if(m[0]===2&&m[1]===2)n="Doppia coppia";else if(m[0]===2)n="Coppia";
+ const pair=PAIR_FOR_MULT_ONLY_REAL_PAIRS?m[0]>=2:!!PTS[n];
+ return{n,p:PTS[n]||0,pair};
+}
+function calc(){
+ const g=S.grid,L=[];
+ for(let r=0;r<4;r++)L.push([0,1,2,3].map(c=>g[r*4+c]));
+ for(let c=0;c<4;c++)L.push([0,1,2,3].map(r=>g[r*4+c]));
+ L.push(CORN.map(i=>g[i]));
+ const nine=L.map(ev),dh=ev(S.disc);
+ const ok=nine.slice(0,8).every(h=>h&&h.p>0),dOn=!!dh&&ok;
+ let base=0,pairs=0;
+ nine.forEach((h,i)=>{if(h){base+=h.p*(i===8?2:1);pairs+=h.pair?1:0}});
+ if(dh){if(dOn)base+=dh.p*3;pairs+=dh.pair?1:0}
+ const mult=1+.5*pairs;
+ return{nine,dh,dOn,base,mult,total:base*mult};
+}
+const lab=(h,x,t)=>h?`<div class="l${h.p||h.pair?" p":""}">${t?t+"<br>":""}${h.n}<br>${h.p?"★"+h.p*(x||1):"0"}</div>`:`<div class="l">${t||""}</div>`;
+const FIG=[
+k=>`<circle cx="30" cy="27" r="5.5" fill="#e8c9a0"/><path d="M23 26q7-13 14 0z" fill="${k}"/><path d="M35 17q9-3 7 6" stroke="#d9a62e" stroke-width="2" fill="none"/><path d="M22 34h16l3 21H19z" fill="${k}"/><path d="M20 43h20v3H20z" fill="#d9a62e"/><path d="M23 55h5v11h-5zM32 55h5v11h-5z" fill="#2a2418"/><path d="M44 30v34" stroke="#8a5a35" stroke-width="2"/>`,
+k=>`<path d="M16 66V54M24 66V57M34 66V57M42 66V54" stroke="#8a5a35" stroke-width="3.5"/><ellipse cx="29" cy="50" rx="15" ry="8" fill="#8a5a35"/><path d="M38 46l7-15 7 4-1 9-5 3z" fill="#8a5a35"/><path d="M45 31l-2-5 4 2z" fill="#8a5a35"/><circle cx="28" cy="27" r="5" fill="#e8c9a0"/><path d="M22 26q6-10 12 0z" fill="${k}"/><path d="M22 33h12l2 15H20z" fill="${k}"/><path d="M14 50q-4 6-2 12" stroke="#2a2418" stroke-width="2" fill="none"/>`,
+k=>`<path d="M21 21l2-8 5 5 2-6 2 6 5-5 2 8z" fill="#d9a62e"/><circle cx="30" cy="28" r="7" fill="#e8c9a0"/><path d="M23 29q7 15 14 0z" fill="#e6e0d0"/><path d="M17 40h26l4 26H13z" fill="${k}"/><path d="M28 40h4v26h-4z" fill="#d9a62e"/><path d="M13 66h34" stroke="#2a2418" stroke-width="2"/>`];
+const face=c=>{const k=COL[c.s],i=IC[c.s],cr=t=>`<g fill="${k}" transform="${t}">${i}</g>`;
+ const mid=c.r<2?`<text x="30" y="53" text-anchor="middle" font-size="40" font-weight="bold" font-family="Georgia,serif" fill="${k}">${R[c.r]}</text>`
+  :c.r<5?FIG[c.r-2](k):`<g transform="translate(7 17) scale(1.9)" fill="${k}">${i}</g>`;
+ return `<svg viewBox="0 0 60 80">${mid}${c.r<5?cr("translate(4 4) scale(.42)")+cr("translate(56 76) rotate(180) scale(.42)"):""}</svg>`};
+const MAXPTS=678; // massimo stimato con una ricerca al computer: la barra è piena a questo punteggio
+// ---- Suoni (sintetizzati, partono dopo il primo tocco/clic) ----
+let AC,unlocked=false;
+addEventListener("pointerdown",()=>{unlocked=true;ac()},{once:true});
+function ac(){if(!unlocked)return null;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume()}catch(e){}return AC}
+function noise(t,dur,f,q,vol){const c=AC,n=c.sampleRate*dur|0,b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);
+ for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2);
+ const s=c.createBufferSource(),fl=c.createBiquadFilter(),g=c.createGain();s.buffer=b;fl.type="bandpass";fl.frequency.value=f;fl.Q.value=q;g.gain.value=vol;
+ s.connect(fl);fl.connect(g);g.connect(c.destination);s.start(t)}
+function sShuffle(){const c=ac();if(!c)return;const t=c.currentTime;for(let i=0;i<14;i++)noise(t+i*.045+Math.random()*.02,.05,2500+Math.random()*2500,.8,.35)}
+function sFlip(){const c=ac();if(!c)return;const t=c.currentTime;noise(t,.07,3500,1.2,.7);noise(t+.01,.05,900,1,.4)}
+function bell(t,f,v,d){const c=AC,g=c.createGain();g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);g.connect(c.destination);
+ [[1,1],[2.76,.45],[5.4,.2]].forEach(([m,a])=>{const o=c.createOscillator(),h=c.createGain();o.frequency.value=f*m;h.gain.value=a;o.connect(h);h.connect(g);o.start(t);o.stop(t+d)})}
+function sCash(){const c=ac();if(!c)return;const t=c.currentTime;
+ for(let i=0;i<9;i++)noise(t+i*.03+i*i*.0015,.03,1500+i*120,2,.5); // ingranaggi e tasti
+ noise(t+.36,.09,500,1,.9); // colpo meccanico
+ const o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(140,t+.4);o.frequency.exponentialRampToValueAtTime(50,t+.62);
+ g.gain.setValueAtTime(.5,t+.4);g.gain.exponentialRampToValueAtTime(.001,t+.65);o.connect(g);g.connect(c.destination);o.start(t+.4);o.stop(t+.66); // cassetto che scatta
+ noise(t+.42,.18,300,.7,.6);
+ bell(t+.4,2350,.35,1.4);bell(t+.43,3140,.2,1.1)} // campanello "ding"
+let rv=0;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const tw=(ms,fn,id)=>new Promise(r=>{const t0=performance.now(),s=n=>{if(id!==rv)return r();const k=Math.min(1,(n-t0)/ms);fn(1-Math.pow(1-k,3));k<1?requestAnimationFrame(s):r()};requestAnimationFrame(s)});
+// Conteggio finale: evidenzia righe, colonne, angoli e scarti che hanno fatto punti, poi applica il moltiplicatore
+async function reveal(a){
+ const id=++rv,G=$("g").children,set=(els,on)=>els.forEach(x=>x.classList.toggle("hl",on));
+ const cell=i=>G[(i>>2)*5+(i&3)],lbl=h=>G[h<4?h*5+4:h<8?20+h-4:24];
+ const steps=[];
+ for(let i=0;i<8;i++)if(a.nine[i].p>0)steps.push({p:a.nine[i].p,els:[...(i<4?[0,1,2,3].map(c=>cell(i*4+c)):[0,1,2,3].map(r=>cell(r*4+i-4))),lbl(i)]});
+ if(a.nine[8].p>0)steps.push({p:a.nine[8].p*2,els:[...CORN.map(cell),lbl(8)]});
+ if(a.dOn&&a.dh.p>0)steps.push({p:a.dh.p*3,els:[$("dd")]});
+ const dt=Math.min(700,2800/Math.max(steps.length,1));let sum=0;await sleep(200);
+ for(const s of steps){if(id!==rv)return;set(s.els,true);const f=sum;sum+=s.p;
+  await tw(dt*.55,e=>{$("tot").textContent=fmt(Math.round(f+s.p*e))},id);await sleep(dt*.45);set(s.els,false)}
+ if(id!==rv)return;
+ $("mul").textContent=`${fmt(a.base)} × ${fmt(a.mult)}`;
+ const e=$("end");e.innerHTML=`<b>Totale: ${fmt(a.total)}</b> (${fmt(a.base)} punti × ${fmt(a.mult)})<br>Record: ${fmt(best)}`+(a.mult===6?"<br>Tutte e 10 le mani a punti!":"");
+ e.style.display="block";
+ if(a.total>0)sCash();
+ await tw(2000,k=>{$("tot").textContent=fmt(Math.round((a.base+(a.total-a.base)*k)*2)/2);$("fill").style.height=Math.min(100,a.total*k/MAXPTS*100)+"%"},id)}
+
+function draw(){
+ const a=calc(),n=S.log.length;
+ let h="";
+ for(let r=0;r<4;r++){
+  for(let c=0;c<4;c++){const i=r*4+c,cd=S.grid[i],k=CORN.includes(i)?" k":"";
+   h+=cd?`<button class="c card${k}${!S.over&&S.log.some(l=>l.i===i)?" mv":""}" data-i="${i}" title="${R[cd.r]} di ${SN[cd.s]}">${face(cd)}</button>`:`<button class="c${k}" data-i="${i}" aria-label="Casella vuota"></button>`}
+  h+=lab(a.nine[r]);
+ }
+ for(let c=0;c<4;c++)h+=lab(a.nine[4+c]);
+ h+=lab(a.nine[8],2,"Angoli ×2");
+ $("g").innerHTML=h;
+ $("h").innerHTML=S.over?"":S.hand.map((c,i)=>c.used?`<div class="c gone"></div>`:
+  `<button class="c card${S.sel===i?" sel":""}${n===4?" dis":""}" data-h="${i}" title="${R[c.r]} di ${SN[c.s]}">${face(c)}</button>`).join("");
+ $("dd").innerHTML=`Scarti ×3:`+S.disc.map(c=>`<span class="mini" style="color:${COL[c.s]}">${R[c.r]}${ic(c.s)}</span>`).join("")+
+  (a.dh?` <span>${a.dh.n}${a.dOn?(a.dh.p?" ★"+a.dh.p*3:""):" (non vale: servono combinazioni in tutte le 8 righe e colonne)"}</span>`:"");
+ $("tot").textContent=S.over?"0":fmt(a.total);
+ $("mul").textContent=S.over?"":`${fmt(a.base)} × ${fmt(a.mult)}`;
+ $("st").textContent=S.over?"Partita finita.":`Mano ${S.round+1} di 4: `+(n<4?`piazza ancora ${4-n} carte.`:"l'ultima carta viene scartata.");
+ $("ok").style.display=S.over?"none":"";$("ok").disabled=n<4;
+ $("ok").textContent=S.round===3?"Scarta e chiudi":"Scarta e continua";
+ if(!S.over)$("end").style.display="none";
+ else if(!S.rv){S.rv=1;reveal(a)}
+}
+let drag=null;
+const cellAt=e=>{const t=document.elementFromPoint(e.clientX,e.clientY),c=t&&t.closest("#g [data-i]");return c&&!S.grid[+c.dataset.i]?c:null};
+function mv(e){if(!drag)return;drag.g.style.left=e.clientX-drag.dx+"px";drag.g.style.top=e.clientY-drag.dy+"px";
+ document.querySelectorAll(".hov").forEach(x=>x.classList.remove("hov"));
+ const t=cellAt(e);if(t)t.classList.add("hov")}
+function grab(e,b,h,cell){e.preventDefault();const r=b.getBoundingClientRect(),g=b.cloneNode(true);
+ g.className="c card ghost";g.style.width=r.width+"px";g.style.height=r.height+"px";document.body.appendChild(g);
+ b.style.opacity=.3;drag={h,cell,g,dx:r.width/2,dy:r.height/2};mv(e)}
+$("h").addEventListener("pointerdown",e=>{const b=e.target.closest("[data-h]");if(!b||S.over||S.log.length===4)return;grab(e,b,+b.dataset.h,null)});
+$("g").addEventListener("pointerdown",e=>{const b=e.target.closest(".mv");if(!b||S.over)return;
+ const i=+b.dataset.i,l=S.log.find(x=>x.i===i);if(l)grab(e,b,l.h,i)});
+window.addEventListener("pointermove",mv);
+function drop(e,ok){if(!drag)return;const d=drag,t=ok?cellAt(e):null;drag=null;d.g.remove();
+ document.querySelectorAll(".hov").forEach(x=>x.classList.remove("hov"));
+ if(t){sFlip();const i=+t.dataset.i;
+  if(d.cell==null){S.grid[i]=S.hand[d.h];S.hand[d.h].used=true;S.log.push({h:d.h,i})}
+  else{S.grid[i]=S.grid[d.cell];S.grid[d.cell]=null;S.log.find(x=>x.h===d.h).i=i}}
+ else if(ok&&d.cell!=null&&e.clientY>$("g").getBoundingClientRect().bottom){
+  sFlip();S.grid[d.cell]=null;S.hand[d.h].used=false;S.log=S.log.filter(x=>x.h!==d.h)}
+ draw()}
+window.addEventListener("pointerup",e=>drop(e,true));
+window.addEventListener("pointercancel",e=>drop(e,false));
+$("ok").onclick=()=>{if(S.log.length<4)return;S.disc.push(S.hand.find(c=>!c.used));S.round++;
+ if(S.round===4){S.over=true;S.hand=[];const t=calc().total;
+ if(S.daily){try{localStorage.setItem("dm-daily",JSON.stringify({d:dkey(),s:t}))}catch(e){}updDy()}if(t>best){best=t;try{localStorage.setItem("dm-best",best)}catch(e){}}}else deal();draw()};
+$("nw").onclick=()=>start(false);
+const dkey=()=>new Date().toISOString().slice(0,10);
+function dailyDone(){try{const v=JSON.parse(localStorage.getItem("dm-daily"));return v&&v.d===dkey()?v:null}catch(e){return null}}
+function updDy(){const v=dailyDone();$("dy").disabled=!!v;$("dy").textContent=v?`Partita del giorno: già giocata (${fmt(v.s)} punti)`:"Partita del giorno"}
+$("dy").onclick=()=>{if(!dailyDone())start(true)};
+
+// ---- Regole ----
+const MG='<div class="mg">'+Array.from({length:16},(_,i)=>`<i${CORN.includes(i)?' class="k"':""}></i>`).join("")+"</div>";
+const MV='<div class="mg v">'+[0,1,2,3].map(()=>"<i></i><i></i><i></i><i></i><b>✓</b>").join("")+"<b>✓</b><b>✓</b><b>✓</b><b>✓</b><b></b></div>";
+const CC={0:{s:0,r:4},3:{s:1,r:4},12:{s:2,r:1},15:{s:3,r:1}};
+const MC='<div class="mg c">'+Array.from({length:16},(_,i)=>CC[i]?`<i class="cd">${face(CC[i])}</i>`:"<i></i>").join("")+"</div>";
+const PR=(n,t)=>`<div class="pr"><div class="pips">${Array.from({length:10},(_,i)=>`<i${i<n?' class="f"':""}></i>`).join("")}</div><b>${t}</b></div>`;
+const TB=[["Coppia","due carte dello stesso valore",1],["Doppia coppia","due coppie",2],["Tris","tre carte dello stesso valore",4],
+ ["Scala","4 valori consecutivi (l'Asso viene dopo il Re)",5],["Colore","4 carte dello stesso seme",7],["Poker","4 carte dello stesso valore",9],["Scala reale","una scala dello stesso seme",11]];
+const SL=[
+`<h2>Scopo del gioco</h2><p>Riempi una griglia 4×4 con le carte per formare più combinazioni di poker possibili, nelle righe, nelle colonne, negli angoli e negli scarti.</p><p>Si gioca con 24 carte: 6, 7, Fante, Cavallo, Re e Asso nei quattro semi (denari, coppe, spade e bastoni). L'Asso vale più del Re.</p><div class="ex4" style="margin-top:1em">${[2,3,4,5].map(r=>`<div class="mc l">${face({s:0,r})}</div>`).join("")}</div><p class="ex" style="text-align:center">Fante, Cavallo, Re e Asso di denari: una scala reale, la combinazione più alta (★ 11).</p>`,
+`<h2>La griglia</h2><p>Righe e colonne sono 8 mani da 4 carte. Giochi 4 turni: in ciascuno ricevi 5 carte, ne trascini 4 nella griglia e l'ultima viene scartata.</p>${MG}<p>Gli angoli (in oro) formano una mano speciale, e le 4 carte scartate un'altra. In tutto le mani sono 10.</p><p class="ex">Per togliere una carta messa in questo turno, trascinala sotto la griglia.</p>`,
+`<h2>Come si fanno i punti</h2><p>Ogni mano è formata da 4 carte: l'ordine non conta e vale la combinazione migliore. Una mano senza combinazione non paga.</p><table class="tb">${TB.map(r=>`<tr><td>${r[0]}<small>${r[1]}</small></td><td>★ ${r[2]}</td></tr>`).join("")}</table>`,
+`<h2>La nona mano: gli angoli</h2><p>I quattro angoli della griglia formano la nona mano, che paga il doppio.</p><p>Una carta messa in un angolo segna quindi 3 volte: nella sua riga, nella sua colonna e negli angoli.</p>${MC}<p class="ex">Esempio: due coppie negli angoli (doppia coppia) valgono ★ 2 × 2 = ★ 4. Ogni angolo conta anche nella sua riga e nella sua colonna.</p>`,
+`<h2>La decima mano: gli scarti</h2><p>Le quattro carte scartate alla fine dell'ultimo turno formano la decima mano, che paga il triplo.</p><p>Vale solo se le 8 mani di righe e colonne hanno tutte almeno una combinazione. Gli angoli non contano per questa condizione.</p><p class="ex">Esempio: righe e colonne sono tutte a punti (✓) e gli scarti formano una coppia di Re.</p><div class="ex5">${MV}<div class="ex4">${[{s:0,r:4},{s:1,r:4},{s:2,r:1},{s:3,r:0}].map(c=>`<div class="mc">${face(c)}</div>`).join("")}</div></div><p class="ex">La coppia vale ★ 1 × 3 = ★ 3. Se anche solo una riga o colonna non facesse punti, gli scarti non pagherebbero nulla.</p>`,
+`<h2>Il moltiplicatore</h2><p>Parte da 1 e sale di 0,5 per ogni mano che fa punti, decima compresa (anche quando non paga).</p><p>Il punteggio finale è la somma dei punti moltiplicata per il moltiplicatore. Con tutte e 10 le mani a punti è ×6: pesa più di qualunque combinazione.</p><p class="ex">Ogni cerchio è una mano: pieno se fa punti.</p>${PR(0,"×1")}${PR(7,"×4,5")}${PR(10,"×6")}`];
+let si=0;
+function showSl(){$("sl").innerHTML=SL[si];$("dots").innerHTML=SL.map((_,i)=>`<span${i===si?' class="on"':""}></span>`).join("");
+ $("bk").style.visibility=si?"visible":"hidden";$("nx").textContent=si===SL.length-1?"Ho capito":"Avanti"}
+function openR(){si=0;showSl();$("ov").classList.add("on");$("nx").focus()}
+const closeR=()=>$("ov").classList.remove("on");
+$("rb").onclick=openR;$("xx").onclick=closeR;
+$("nx").onclick=()=>{if(si<SL.length-1){si++;showSl()}else closeR()};
+$("bk").onclick=()=>{if(si>0){si--;showSl()}};
+$("ov").onclick=e=>{if(e.target===$("ov"))closeR()};
+addEventListener("keydown",e=>{if(e.key==="Escape")closeR()});
+start(false);
+</script>
+</body>
+</html>
